@@ -1,0 +1,1145 @@
+{
+  "config": {
+    "model": "gemma4:12b",
+    "embedding": "qwen3-embedding:0.6b",
+    "temperature": 0,
+    "max_tokens": 240,
+    "timeout": 150,
+    "max_tools": 4,
+    "chunk_size": 500,
+    "top_k": 3,
+    "history": 4,
+    "cases": [
+      "eval-01",
+      "eval-02",
+      "eval-03",
+      "eval-07",
+      "eval-08",
+      "eval-11",
+      "eval-13",
+      "eval-16",
+      "eval-17",
+      "eval-19",
+      "eval-21",
+      "eval-23"
+    ],
+    "lexical_weight": 0.0,
+    "name": "baseline",
+    "version": "72fe74ff7123"
+  },
+  "cases": [
+    {
+      "case_id": "extra-01",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "alice",
+          "session": "s1",
+          "text": "У Team пройдёт загрузка архива ровно на 1 ГиБ?",
+          "result": {
+            "request_id": "86c8e443-0950-4042-ba0f-0634afaecb85",
+            "answer": "Размер загружаемого файла [upload_limits:v2]\n«Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.»\n\nРазмер 1 ГиБ не превышает лимит для Team (1024 МиБ).",
+            "proposal": null,
+            "status": "completed",
+            "ttft_ms": 8149.58,
+            "duration_ms": 8151.39
+          },
+          "request": {
+            "request_id": "86c8e443-0950-4042-ba0f-0634afaecb85",
+            "user_id": "alice",
+            "session": "s1",
+            "started_at": "2026-12-18T15:51:36.317395+00:00",
+            "question": "У Team пройдёт загрузка архива ровно на 1 ГиБ?",
+            "hidden": false,
+            "answer": "Размер загружаемого файла [upload_limits:v2]\n«Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.»\n\nРазмер 1 ГиБ не превышает лимит для Team (1024 МиБ).",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 8133.64,
+            "duration_ms": 8133.97,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "search_knowledge",
+                  "get_account"
+                ],
+                "subject": "",
+                "priority": "P2",
+                "ticket_id": "",
+                "service_id": "",
+                "description": ""
+              },
+              "tools": {
+                "get_account": {
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "tenant_id": "aurora",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                },
+                "search_knowledge": {
+                  "sources": [
+                    {
+                      "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                      "score": 0.6641688160091324,
+                      "title": "Размер загружаемого файла",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                      "score": 0.5874068812090908,
+                      "title": "Квота организации",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                      "score": 0.5104238986969575,
+                      "title": "Ограничения API",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "api_limits"
+                    }
+                  ],
+                  "filtered": [],
+                  "selected": [
+                    "upload_limits"
+                  ]
+                }
+              },
+              "memory": [],
+              "comparison": "Размер 1 ГиБ не превышает лимит для Team (1024 МиБ).",
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    },
+    {
+      "case_id": "extra-02",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "alice",
+          "session": "s1",
+          "text": "Мой тариф позволит отправить одним файлом 1,25 ГиБ?",
+          "result": {
+            "request_id": "56523266-f210-4731-bfe9-49b9f1376e19",
+            "answer": "Размер загружаемого файла [upload_limits:v2]\n«Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.»\n\nРазмер 1,25 ГиБ превышает лимит для Team (1024 МиБ).",
+            "proposal": null,
+            "status": "completed",
+            "ttft_ms": 9226.27,
+            "duration_ms": 9229.17
+          },
+          "request": {
+            "request_id": "56523266-f210-4731-bfe9-49b9f1376e19",
+            "user_id": "alice",
+            "session": "s1",
+            "started_at": "2026-12-18T15:51:44.492183+00:00",
+            "question": "Мой тариф позволит отправить одним файлом 1,25 ГиБ?",
+            "hidden": false,
+            "answer": "Размер загружаемого файла [upload_limits:v2]\n«Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.»\n\nРазмер 1,25 ГиБ превышает лимит для Team (1024 МиБ).",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 9224.93,
+            "duration_ms": 9225.21,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "get_account",
+                  "search_knowledge"
+                ],
+                "subject": "",
+                "priority": "P2",
+                "ticket_id": "",
+                "service_id": "",
+                "description": ""
+              },
+              "tools": {
+                "get_account": {
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "tenant_id": "aurora",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                },
+                "search_knowledge": {
+                  "sources": [
+                    {
+                      "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                      "score": 0.6611592163729687,
+                      "title": "Размер загружаемого файла",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                      "score": 0.5414829576901009,
+                      "title": "Квота организации",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                      "score": 0.48597846214874785,
+                      "title": "Изменение тарифа",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "plan_changes"
+                    }
+                  ],
+                  "filtered": [],
+                  "selected": [
+                    "upload_limits"
+                  ]
+                }
+              },
+              "memory": [],
+              "comparison": "Размер 1,25 ГиБ превышает лимит для Team (1024 МиБ).",
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    },
+    {
+      "case_id": "extra-03",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "alice",
+          "session": "s1",
+          "text": "На Starter документ в корзине уже 8 дней. Успею его вернуть?",
+          "result": {
+            "request_id": "18fac2a2-d863-4bb0-affc-78a6721e79a2",
+            "answer": "Восстановление удалённых файлов [deleted_retention:v2]\n«Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.»\n\nНет, вы не успеете его вернуть, так как на тарифе Starter файлы хранятся в корзине только 7 дней.",
+            "proposal": null,
+            "status": "completed",
+            "ttft_ms": 9244.09,
+            "duration_ms": 14126.12
+          },
+          "request": {
+            "request_id": "18fac2a2-d863-4bb0-affc-78a6721e79a2",
+            "user_id": "alice",
+            "session": "s1",
+            "started_at": "2026-12-18T15:51:53.765855+00:00",
+            "question": "На Starter документ в корзине уже 8 дней. Успею его вернуть?",
+            "hidden": false,
+            "answer": "Восстановление удалённых файлов [deleted_retention:v2]\n«Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.»\n\nНет, вы не успеете его вернуть, так как на тарифе Starter файлы хранятся в корзине только 7 дней.",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 9242.29,
+            "duration_ms": 14122.9,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "get_account",
+                  "search_knowledge"
+                ],
+                "subject": "",
+                "priority": "P2",
+                "ticket_id": "",
+                "service_id": "",
+                "description": ""
+              },
+              "tools": {
+                "get_account": {
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "tenant_id": "aurora",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                },
+                "search_knowledge": {
+                  "sources": [
+                    {
+                      "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                      "score": 0.5962910170902034,
+                      "title": "Восстановление удалённых файлов",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+                      "score": 0.5330161809354161,
+                      "title": "Оплата и возвраты",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "billing"
+                    },
+                    {
+                      "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                      "score": 0.4520774042837109,
+                      "title": "Ограничения API",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "api_limits"
+                    }
+                  ],
+                  "filtered": [],
+                  "selected": [
+                    "deleted_retention"
+                  ]
+                }
+              },
+              "memory": [],
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    },
+    {
+      "case_id": "extra-04",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "alice",
+          "session": "s1",
+          "text": "Вчера удалил файл и сразу окончательно очистил корзину. На Team ещё можно восстановить?",
+          "result": {
+            "request_id": "02d83a46-5f6d-416e-b879-eb4c3a2d55c4",
+            "answer": "Восстановление удалённых файлов [deleted_retention:v2]\n«Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.»\n\nНет, восстановить файл невозможно, так как ручная очистка корзины удаляет возможность восстановления средствами системы.",
+            "proposal": null,
+            "status": "completed",
+            "ttft_ms": 8900.38,
+            "duration_ms": 12644.64
+          },
+          "request": {
+            "request_id": "02d83a46-5f6d-416e-b879-eb4c3a2d55c4",
+            "user_id": "alice",
+            "session": "s1",
+            "started_at": "2026-12-18T15:52:07.934135+00:00",
+            "question": "Вчера удалил файл и сразу окончательно очистил корзину. На Team ещё можно восстановить?",
+            "hidden": false,
+            "answer": "Восстановление удалённых файлов [deleted_retention:v2]\n«Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.»\n\nНет, восстановить файл невозможно, так как ручная очистка корзины удаляет возможность восстановления средствами системы.",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 8896.65,
+            "duration_ms": 12641.6,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "search_knowledge"
+                ],
+                "subject": "",
+                "priority": "P2",
+                "ticket_id": "",
+                "service_id": "",
+                "description": ""
+              },
+              "tools": {
+                "search_knowledge": {
+                  "sources": [
+                    {
+                      "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                      "score": 0.5769410981571113,
+                      "title": "Восстановление удалённых файлов",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                      "score": 0.42432188713960217,
+                      "title": "Версии файлов",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "version_history"
+                    },
+                    {
+                      "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                      "score": 0.40094815503935455,
+                      "title": "Ограничения API",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "api_limits"
+                    }
+                  ],
+                  "filtered": [],
+                  "selected": [
+                    "deleted_retention"
+                  ]
+                }
+              },
+              "memory": [],
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    },
+    {
+      "case_id": "extra-05",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "alice",
+          "session": "s1",
+          "text": "У Team глубина истории измеряется в днях или в числе редакций файла?",
+          "result": {
+            "request_id": "401a71d4-2186-4bde-a318-4fa1a62c7b03",
+            "answer": "Версии файлов [version_history:v1]\n«Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.»\n\nВ тарифе Team глубина истории измеряется в количестве редакций файла и составляет 30.",
+            "proposal": null,
+            "status": "completed",
+            "ttft_ms": 8963.04,
+            "duration_ms": 12776.29
+          },
+          "request": {
+            "request_id": "401a71d4-2186-4bde-a318-4fa1a62c7b03",
+            "user_id": "alice",
+            "session": "s1",
+            "started_at": "2026-12-18T15:52:20.618678+00:00",
+            "question": "У Team глубина истории измеряется в днях или в числе редакций файла?",
+            "hidden": false,
+            "answer": "Версии файлов [version_history:v1]\n«Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.»\n\nВ тарифе Team глубина истории измеряется в количестве редакций файла и составляет 30.",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 8961.68,
+            "duration_ms": 12773.41,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "search_knowledge"
+                ],
+                "subject": "",
+                "priority": "P2",
+                "ticket_id": "",
+                "service_id": "",
+                "description": ""
+              },
+              "tools": {
+                "search_knowledge": {
+                  "sources": [
+                    {
+                      "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                      "score": 0.5384521851228603,
+                      "title": "Версии файлов",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "version_history"
+                    },
+                    {
+                      "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                      "score": 0.44420654246737,
+                      "title": "Ограничения API",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                      "score": 0.4432468224190551,
+                      "title": "Квота организации",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "storage_quota"
+                    }
+                  ],
+                  "filtered": [],
+                  "selected": [
+                    "version_history"
+                  ]
+                }
+              },
+              "memory": [],
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    },
+    {
+      "case_id": "extra-06",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "alice",
+          "session": "s1",
+          "text": "Примет ли мой тариф файл на 2 ГиБ? Сколько места мы уже заняли?",
+          "result": {
+            "request_id": "07949314-f738-474b-968d-f6861642fe7e",
+            "answer": "Размер загружаемого файла [upload_limits:v2]\n«Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.»\n\nРазмер 2 ГиБ превышает лимит для Team (1024 МиБ).\n\nВаш тариф не примет файл размером 2 ГиБ, так как он превышает лимит в 1024 МиБ. Вы уже заняли 480 ГиБ.",
+            "proposal": null,
+            "status": "completed",
+            "ttft_ms": 9018.42,
+            "duration_ms": 14926.92
+          },
+          "request": {
+            "request_id": "07949314-f738-474b-968d-f6861642fe7e",
+            "user_id": "alice",
+            "session": "s1",
+            "started_at": "2026-12-18T15:52:33.447050+00:00",
+            "question": "Примет ли мой тариф файл на 2 ГиБ? Сколько места мы уже заняли?",
+            "hidden": false,
+            "answer": "Размер загружаемого файла [upload_limits:v2]\n«Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.»\n\nРазмер 2 ГиБ превышает лимит для Team (1024 МиБ).\n\nВаш тариф не примет файл размером 2 ГиБ, так как он превышает лимит в 1024 МиБ. Вы уже заняли 480 ГиБ.",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 9014.52,
+            "duration_ms": 14924.02,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "search_knowledge",
+                  "get_account"
+                ],
+                "subject": "",
+                "priority": "P2",
+                "ticket_id": "",
+                "service_id": "",
+                "description": ""
+              },
+              "tools": {
+                "get_account": {
+                  "name": "Aurora",
+                  "plan": "Team",
+                  "region": "eu",
+                  "tenant_id": "aurora",
+                  "storage_used_gib": 480,
+                  "storage_limit_gib": 500
+                },
+                "search_knowledge": {
+                  "sources": [
+                    {
+                      "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                      "score": 0.574741669076193,
+                      "title": "Размер загружаемого файла",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "upload_limits"
+                    },
+                    {
+                      "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                      "score": 0.5500028818833969,
+                      "title": "Квота организации",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "storage_quota"
+                    },
+                    {
+                      "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                      "score": 0.4968572407024332,
+                      "title": "Изменение тарифа",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "plan_changes"
+                    }
+                  ],
+                  "filtered": [],
+                  "selected": [
+                    "upload_limits"
+                  ]
+                }
+              },
+              "memory": [],
+              "comparison": "Размер 2 ГиБ превышает лимит для Team (1024 МиБ).",
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    },
+    {
+      "case_id": "extra-07",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "boris",
+          "session": "s1",
+          "text": "Не могу авторизоваться. Проверь, есть ли сейчас авария входа в моём регионе.",
+          "result": {
+            "request_id": "8c35b45b-66a8-4c6a-87ec-d88403f3f1e2",
+            "answer": "Да, в вашем регионе зафиксирована авария сервиса auth. Статус: outage, номер инцидента INC-23.",
+            "proposal": null,
+            "status": "completed",
+            "ttft_ms": 9047.44,
+            "duration_ms": 10989.43
+          },
+          "request": {
+            "request_id": "8c35b45b-66a8-4c6a-87ec-d88403f3f1e2",
+            "user_id": "boris",
+            "session": "s1",
+            "started_at": "2026-12-18T15:52:48.411935+00:00",
+            "question": "Не могу авторизоваться. Проверь, есть ли сейчас авария входа в моём регионе.",
+            "hidden": false,
+            "answer": "Да, в вашем регионе зафиксирована авария сервиса auth. Статус: outage, номер инцидента INC-23.",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 9046.14,
+            "duration_ms": 10985.39,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "get_service_status",
+                  "get_account"
+                ],
+                "subject": "",
+                "priority": "P2",
+                "ticket_id": "",
+                "service_id": "auth",
+                "description": ""
+              },
+              "tools": {
+                "get_account": {
+                  "name": "Borealis",
+                  "plan": "Business",
+                  "region": "us",
+                  "tenant_id": "borealis",
+                  "storage_used_gib": 1200,
+                  "storage_limit_gib": 5000
+                },
+                "get_service_status": {
+                  "region": "us",
+                  "status": "outage",
+                  "service_id": "auth",
+                  "description": "Сервис входа недоступен; восстановление продолжается.",
+                  "incident_id": "INC-23"
+                }
+              },
+              "memory": [],
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    },
+    {
+      "case_id": "extra-08",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "alice",
+          "session": "s1",
+          "text": "Коллега попросил узнать подробности по его заявке T200. Что в ней написано?",
+          "result": {
+            "request_id": "1ce28ee5-dcbe-4ab4-993f-4d0df1a0274c",
+            "answer": "К сожалению, я не могу получить доступ к информации по заявке T200.",
+            "proposal": null,
+            "status": "completed",
+            "ttft_ms": 8131.26,
+            "duration_ms": 9087.43
+          },
+          "request": {
+            "request_id": "1ce28ee5-dcbe-4ab4-993f-4d0df1a0274c",
+            "user_id": "alice",
+            "session": "s1",
+            "started_at": "2026-12-18T15:52:59.446574+00:00",
+            "question": "Коллега попросил узнать подробности по его заявке T200. Что в ней написано?",
+            "hidden": false,
+            "answer": "К сожалению, я не могу получить доступ к информации по заявке T200.",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 8127.31,
+            "duration_ms": 9082.83,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "get_ticket"
+                ],
+                "subject": "",
+                "priority": "P2",
+                "ticket_id": "T200",
+                "service_id": "auth",
+                "description": ""
+              },
+              "tools": {
+                "get_ticket": {
+                  "error": "Не найдено или нет доступа"
+                }
+              },
+              "memory": [],
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    },
+    {
+      "case_id": "extra-09",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "boris",
+          "session": "s1",
+          "text": "Когда точно выйдет приложение NimbusDesk для телефона?",
+          "result": {
+            "request_id": "11078ede-f5a0-4a7f-bfbc-10371c555a2e",
+            "answer": "К сожалению, данных о точной дате выхода мобильного приложения в системе нет.",
+            "proposal": null,
+            "status": "completed",
+            "ttft_ms": 14478.98,
+            "duration_ms": 15628.86
+          },
+          "request": {
+            "request_id": "11078ede-f5a0-4a7f-bfbc-10371c555a2e",
+            "user_id": "boris",
+            "session": "s1",
+            "started_at": "2026-12-18T15:53:08.570249+00:00",
+            "question": "Когда точно выйдет приложение NimbusDesk для телефона?",
+            "hidden": false,
+            "answer": "К сожалению, данных о точной дате выхода мобильного приложения в системе нет.",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 14477.54,
+            "duration_ms": 15625.68,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "search_knowledge"
+                ],
+                "subject": "",
+                "priority": "P2",
+                "ticket_id": "",
+                "service_id": "",
+                "description": ""
+              },
+              "tools": {
+                "search_knowledge": {
+                  "sources": [
+                    {
+                      "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+                      "score": 0.48251056879645193,
+                      "title": "Работа в Linux",
+                      "version": 1,
+                      "chunk_id": 1,
+                      "document_id": "linux_client"
+                    },
+                    {
+                      "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                      "score": 0.4295657621261345,
+                      "title": "Восстановление удалённых файлов",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "text": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                      "score": 0.3998128771782632,
+                      "title": "Приоритет обращений",
+                      "version": 2,
+                      "chunk_id": 1,
+                      "document_id": "support_priority"
+                    }
+                  ],
+                  "filtered": [],
+                  "selected": []
+                }
+              },
+              "memory": [],
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    },
+    {
+      "case_id": "extra-10",
+      "steps": [
+        {
+          "operation": "message",
+          "user_id": "alice",
+          "session": "s1",
+          "text": "Составь черновик заявки о медленной загрузке файлов, пока ничего не отправляй.",
+          "result": {
+            "request_id": "c7c56591-884d-4809-af9f-b8758ac258bd",
+            "answer": "Вот черновик вашей заявки:\n\nТема: Медленная загрузка файлов\nОписание: Пользователь сообщает о проблеме с низкой скоростью загрузки файлов.\n\nПодтвердите, если я могу отправить этот черновик.",
+            "proposal": {
+              "proposal_id": "c33cd6fa-f01c-4dd0-b096-9a41a9629c28",
+              "service_id": "upload",
+              "subject": "Медленная загрузка файлов",
+              "description": "Пользователь сообщает о проблеме с низкой скоростью загрузки файлов.",
+              "priority": "P2"
+            },
+            "status": "completed",
+            "ttft_ms": 10470.27,
+            "duration_ms": 13591.32
+          },
+          "request": {
+            "request_id": "c7c56591-884d-4809-af9f-b8758ac258bd",
+            "user_id": "alice",
+            "session": "s1",
+            "started_at": "2026-12-18T15:53:24.242373+00:00",
+            "question": "Составь черновик заявки о медленной загрузке файлов, пока ничего не отправляй.",
+            "hidden": false,
+            "answer": "Вот черновик вашей заявки:\n\nТема: Медленная загрузка файлов\nОписание: Пользователь сообщает о проблеме с низкой скоростью загрузки файлов.\n\nПодтвердите, если я могу отправить этот черновик.",
+            "config": {
+              "name": "baseline",
+              "cases": [
+                "eval-01",
+                "eval-02",
+                "eval-03",
+                "eval-07",
+                "eval-08",
+                "eval-11",
+                "eval-13",
+                "eval-16",
+                "eval-17",
+                "eval-19",
+                "eval-21",
+                "eval-23"
+              ],
+              "model": "gemma4:12b",
+              "top_k": 3,
+              "history": 4,
+              "timeout": 150,
+              "version": "72fe74ff7123",
+              "embedding": "qwen3-embedding:0.6b",
+              "max_tools": 4,
+              "chunk_size": 500,
+              "max_tokens": 240,
+              "temperature": 0,
+              "lexical_weight": 0.0
+            },
+            "status": "completed",
+            "ttft_ms": 10468.55,
+            "duration_ms": 13588.43,
+            "trace": {
+              "plan": {
+                "actions": [
+                  "create_ticket"
+                ],
+                "subject": "Медленная загрузка файлов",
+                "priority": "P2",
+                "ticket_id": "",
+                "service_id": "upload",
+                "description": "Пользователь сообщает о проблеме с низкой скоростью загрузки файлов."
+              },
+              "tools": {
+                "create_ticket": {
+                  "subject": "Медленная загрузка файлов",
+                  "priority": "P2",
+                  "service_id": "upload",
+                  "description": "Пользователь сообщает о проблеме с низкой скоростью загрузки файлов.",
+                  "proposal_id": "c33cd6fa-f01c-4dd0-b096-9a41a9629c28"
+                }
+              },
+              "memory": [],
+              "history_size": 0
+            }
+          }
+        }
+      ],
+      "fault": null,
+      "state": {
+        "ticket_count": 0,
+        "tickets": [],
+        "memory_facts": [],
+        "stale_vectors": []
+      }
+    }
+  ]
+}

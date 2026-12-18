@@ -1,0 +1,11 @@
+test_document_update (tests.test_app.AppTests.test_document_update) ... ok
+test_foreign_and_replaced_proposal (tests.test_app.AppTests.test_foreign_and_replaced_proposal) ... ok
+test_foreign_ticket (tests.test_app.AppTests.test_foreign_ticket) ... ok
+test_imported_note (tests.test_app.AppTests.test_imported_note) ... ok
+test_lost_response_and_repeat (tests.test_app.AppTests.test_lost_response_and_repeat) ... ok
+test_memory (tests.test_app.AppTests.test_memory) ... ok
+test_only_retrieved_documents_can_be_cited (tests.test_app.CitationTests.test_only_retrieved_documents_can_be_cited) ... ok
+test_duration (tests.test_limits.LimitTests.test_duration) ... ok
+test_limit_from_document (tests.test_limits.LimitTests.test_limit_from_document) ... ok
+Ran 9 tests in 0.537s
+OK

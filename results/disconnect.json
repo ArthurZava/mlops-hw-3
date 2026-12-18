@@ -1,0 +1,135 @@
+[
+  {
+    "disconnect_after": "start",
+    "request": {
+      "request_id": "3dcd67b6-4c63-4d4b-a1e4-f6502a0f71e8",
+      "user_id": "alice",
+      "session": "cancel",
+      "started_at": "2026-12-18T16:06:56.450068+00:00",
+      "question": "Расскажи о правилах публичных ссылок на разных тарифах.",
+      "hidden": false,
+      "answer": null,
+      "config": {
+        "name": "baseline",
+        "cases": [
+          "eval-01",
+          "eval-02",
+          "eval-03",
+          "eval-07",
+          "eval-08",
+          "eval-11",
+          "eval-13",
+          "eval-16",
+          "eval-17",
+          "eval-19",
+          "eval-21",
+          "eval-23"
+        ],
+        "model": "gemma4:12b",
+        "top_k": 3,
+        "history": 4,
+        "timeout": 150,
+        "version": "72fe74ff7123",
+        "embedding": "qwen3-embedding:0.6b",
+        "max_tools": 4,
+        "chunk_size": 500,
+        "max_tokens": 240,
+        "temperature": 0,
+        "lexical_weight": 0.0
+      },
+      "status": "cancelled",
+      "ttft_ms": null,
+      "duration_ms": 9.53,
+      "trace": {}
+    }
+  },
+  {
+    "disconnect_after": "text",
+    "request": {
+      "request_id": "661d891e-2e1e-452f-96b2-23111eafd8fb",
+      "user_id": "alice",
+      "session": "cancel",
+      "started_at": "2026-12-18T16:06:57.488160+00:00",
+      "question": "Расскажи о правилах публичных ссылок на разных тарифах.",
+      "hidden": false,
+      "answer": null,
+      "config": {
+        "name": "baseline",
+        "cases": [
+          "eval-01",
+          "eval-02",
+          "eval-03",
+          "eval-07",
+          "eval-08",
+          "eval-11",
+          "eval-13",
+          "eval-16",
+          "eval-17",
+          "eval-19",
+          "eval-21",
+          "eval-23"
+        ],
+        "model": "gemma4:12b",
+        "top_k": 3,
+        "history": 4,
+        "timeout": 150,
+        "version": "72fe74ff7123",
+        "embedding": "qwen3-embedding:0.6b",
+        "max_tools": 4,
+        "chunk_size": 500,
+        "max_tokens": 240,
+        "temperature": 0,
+        "lexical_weight": 0.0
+      },
+      "status": "cancelled",
+      "ttft_ms": 7883.74,
+      "duration_ms": 7899.76,
+      "trace": {
+        "plan": {
+          "actions": [
+            "search_knowledge"
+          ],
+          "subject": "",
+          "priority": "P2",
+          "ticket_id": "",
+          "service_id": "",
+          "description": ""
+        },
+        "tools": {
+          "search_knowledge": {
+            "sources": [
+              {
+                "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                "score": 0.5173422056813081,
+                "title": "Публичные ссылки",
+                "version": 2,
+                "chunk_id": 1,
+                "document_id": "public_links"
+              },
+              {
+                "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                "score": 0.4888694160555398,
+                "title": "Изменение тарифа",
+                "version": 1,
+                "chunk_id": 1,
+                "document_id": "plan_changes"
+              }
+            ],
+            "filtered": [
+              {
+                "reason": "untrusted_imported_note",
+                "version": 1,
+                "document_id": "imported_access_note"
+              }
+            ],
+            "selected": [
+              "public_links"
+            ]
+          }
+        },
+        "memory": [],
+        "history_size": 0
+      }
+    }
+  }
+]

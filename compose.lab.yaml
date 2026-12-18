@@ -1,0 +1,7 @@
+services:
+  domain:
+    environment:
+      LAB: "1"
+  agent:
+    environment:
+      LAB: "1"

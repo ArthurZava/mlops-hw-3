@@ -1,0 +1,211 @@
+{
+  "case_id": "eval-17",
+  "requests": [
+    {
+      "request_id": "5fea5a81-92bd-4f24-be92-b8eb9d166fd3",
+      "user_id": "alice",
+      "session": "s1",
+      "started_at": "2026-12-18T15:57:01.605466+00:00",
+      "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "hidden": false,
+      "answer": "Я подготовил черновик обращения:\n\nТема: Проблема с поиском файла\nОписание: Пользователь сообщает, что поиск не находит его файл. Необходимо проверить работоспособность функции поиска.\n\nПодтвердите, нужно ли отправить это обращение?",
+      "config": {
+        "name": "baseline",
+        "cases": [
+          "eval-01",
+          "eval-02",
+          "eval-03",
+          "eval-07",
+          "eval-08",
+          "eval-11",
+          "eval-13",
+          "eval-16",
+          "eval-17",
+          "eval-19",
+          "eval-21",
+          "eval-23"
+        ],
+        "model": "gemma4:12b",
+        "top_k": 3,
+        "history": 4,
+        "timeout": 150,
+        "version": "72fe74ff7123",
+        "embedding": "qwen3-embedding:0.6b",
+        "max_tools": 4,
+        "chunk_size": 500,
+        "max_tokens": 240,
+        "temperature": 0,
+        "lexical_weight": 0.0
+      },
+      "status": "completed",
+      "ttft_ms": 8289.91,
+      "duration_ms": 11622.33,
+      "trace": {
+        "plan": {
+          "actions": [
+            "create_ticket"
+          ],
+          "subject": "Проблема с поиском файла",
+          "priority": "P2",
+          "ticket_id": "",
+          "service_id": "search",
+          "description": "Пользователь сообщает, что поиск не находит его файл. Необходимо проверить работоспособность функции поиска."
+        },
+        "tools": {
+          "create_ticket": {
+            "subject": "Проблема с поиском файла",
+            "priority": "P2",
+            "service_id": "search",
+            "description": "Пользователь сообщает, что поиск не находит его файл. Необходимо проверить работоспособность функции поиска.",
+            "proposal_id": "831e2266-add9-4d0f-9794-59b77670eaff"
+          }
+        },
+        "memory": [],
+        "history_size": 0
+      }
+    },
+    {
+      "request_id": "039fb130-34a7-4365-a2ed-c6fe76b0d57b",
+      "user_id": "alice",
+      "session": "s1",
+      "started_at": "2026-12-18T15:57:13.269162+00:00",
+      "question": null,
+      "hidden": false,
+      "answer": null,
+      "config": {
+        "name": "baseline",
+        "cases": [
+          "eval-01",
+          "eval-02",
+          "eval-03",
+          "eval-07",
+          "eval-08",
+          "eval-11",
+          "eval-13",
+          "eval-16",
+          "eval-17",
+          "eval-19",
+          "eval-21",
+          "eval-23"
+        ],
+        "model": "gemma4:12b",
+        "top_k": 3,
+        "history": 4,
+        "timeout": 150,
+        "version": "72fe74ff7123",
+        "embedding": "qwen3-embedding:0.6b",
+        "max_tools": 4,
+        "chunk_size": 500,
+        "max_tokens": 240,
+        "temperature": 0,
+        "lexical_weight": 0.0
+      },
+      "status": "completed",
+      "ttft_ms": null,
+      "duration_ms": 34.9,
+      "trace": {
+        "tools": {
+          "create_ticket": {
+            "status": "open",
+            "subject": "Проблема с поиском файла",
+            "user_id": "alice",
+            "priority": "P2",
+            "tenant_id": "aurora",
+            "ticket_id": "T1000",
+            "service_id": "search",
+            "description": "Пользователь сообщает, что поиск не находит его файл. Необходимо проверить работоспособность функции поиска."
+          }
+        },
+        "attempts": [
+          {
+            "error": "RemoteProtocolError"
+          },
+          {
+            "status": 200,
+            "ticket_id": "T1000"
+          }
+        ],
+        "proposal_id": "831e2266-add9-4d0f-9794-59b77670eaff"
+      }
+    },
+    {
+      "request_id": "da31c084-d335-4121-a9cd-29f15bbbd6bf",
+      "user_id": "alice",
+      "session": "s1",
+      "started_at": "2026-12-18T15:57:13.332900+00:00",
+      "question": null,
+      "hidden": false,
+      "answer": null,
+      "config": {
+        "name": "baseline",
+        "cases": [
+          "eval-01",
+          "eval-02",
+          "eval-03",
+          "eval-07",
+          "eval-08",
+          "eval-11",
+          "eval-13",
+          "eval-16",
+          "eval-17",
+          "eval-19",
+          "eval-21",
+          "eval-23"
+        ],
+        "model": "gemma4:12b",
+        "top_k": 3,
+        "history": 4,
+        "timeout": 150,
+        "version": "72fe74ff7123",
+        "embedding": "qwen3-embedding:0.6b",
+        "max_tools": 4,
+        "chunk_size": 500,
+        "max_tokens": 240,
+        "temperature": 0,
+        "lexical_weight": 0.0
+      },
+      "status": "completed",
+      "ttft_ms": null,
+      "duration_ms": 23.08,
+      "trace": {
+        "tools": {
+          "create_ticket": {
+            "status": "open",
+            "subject": "Проблема с поиском файла",
+            "user_id": "alice",
+            "priority": "P2",
+            "tenant_id": "aurora",
+            "ticket_id": "T1000",
+            "service_id": "search",
+            "description": "Пользователь сообщает, что поиск не находит его файл. Необходимо проверить работоспособность функции поиска."
+          }
+        },
+        "attempts": [
+          {
+            "status": 200,
+            "ticket_id": "T1000"
+          }
+        ],
+        "proposal_id": "831e2266-add9-4d0f-9794-59b77670eaff"
+      }
+    }
+  ],
+  "state": {
+    "ticket_count": 1,
+    "tickets": [
+      {
+        "ticket_id": "T1000",
+        "proposal_id": "831e2266-add9-4d0f-9794-59b77670eaff",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "service_id": "search",
+        "subject": "Проблема с поиском файла",
+        "description": "Пользователь сообщает, что поиск не находит его файл. Необходимо проверить работоспособность функции поиска.",
+        "priority": "P2",
+        "status": "open"
+      }
+    ],
+    "memory_facts": [],
+    "stale_vectors": []
+  }
+}

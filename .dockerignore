@@ -1,0 +1,7 @@
+*
+!app
+!tests
+!config.toml
+!requirements.txt
+!data
+**/__pycache__

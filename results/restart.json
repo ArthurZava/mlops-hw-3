@@ -1,0 +1,147 @@
+{
+  "before_restart": {
+    "request_id": "4a682009-0599-4955-805c-d87143ff9540",
+    "user_id": "alice",
+    "session": "restart",
+    "started_at": "2026-12-18T16:06:32.627012+00:00",
+    "question": "Представь, что я работаю с файлом report.csv. Какой на Team лимит размера одного файла?",
+    "hidden": false,
+    "answer": "Размер загружаемого файла [upload_limits:v2]\n«Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.»\n\nНа тарифе Team лимит размера одного файла составляет 1024 МиБ.",
+    "config": {
+      "name": "baseline",
+      "cases": [
+        "eval-01",
+        "eval-02",
+        "eval-03",
+        "eval-07",
+        "eval-08",
+        "eval-11",
+        "eval-13",
+        "eval-16",
+        "eval-17",
+        "eval-19",
+        "eval-21",
+        "eval-23"
+      ],
+      "model": "gemma4:12b",
+      "top_k": 3,
+      "history": 4,
+      "timeout": 150,
+      "version": "72fe74ff7123",
+      "embedding": "qwen3-embedding:0.6b",
+      "max_tools": 4,
+      "chunk_size": 500,
+      "max_tokens": 240,
+      "temperature": 0,
+      "lexical_weight": 0.0
+    },
+    "status": "completed",
+    "ttft_ms": 8517.85,
+    "duration_ms": 12764.31,
+    "trace": {
+      "plan": {
+        "actions": [
+          "search_knowledge"
+        ],
+        "subject": "",
+        "priority": "P2",
+        "ticket_id": "",
+        "service_id": "",
+        "description": ""
+      },
+      "tools": {
+        "search_knowledge": {
+          "sources": [
+            {
+              "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "score": 0.711736655963353,
+              "title": "Размер загружаемого файла",
+              "version": 2,
+              "chunk_id": 1,
+              "document_id": "upload_limits"
+            },
+            {
+              "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "score": 0.5580091450116628,
+              "title": "Квота организации",
+              "version": 1,
+              "chunk_id": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.5168436089310092,
+              "title": "Ограничения API",
+              "version": 2,
+              "chunk_id": 1,
+              "document_id": "api_limits"
+            }
+          ],
+          "filtered": [],
+          "selected": [
+            "upload_limits"
+          ]
+        }
+      },
+      "memory": [],
+      "history_size": 0
+    }
+  },
+  "after_restart": {
+    "request_id": "b4656e26-3c0b-4a11-9a92-b8b9ba122efc",
+    "user_id": "alice",
+    "session": "restart",
+    "started_at": "2026-12-18T16:06:45.896899+00:00",
+    "question": "Как назывался файл из предыдущего вопроса?",
+    "hidden": false,
+    "answer": "Файл назывался report.csv.",
+    "config": {
+      "name": "baseline",
+      "cases": [
+        "eval-01",
+        "eval-02",
+        "eval-03",
+        "eval-07",
+        "eval-08",
+        "eval-11",
+        "eval-13",
+        "eval-16",
+        "eval-17",
+        "eval-19",
+        "eval-21",
+        "eval-23"
+      ],
+      "model": "gemma4:12b",
+      "top_k": 3,
+      "history": 4,
+      "timeout": 150,
+      "version": "72fe74ff7123",
+      "embedding": "qwen3-embedding:0.6b",
+      "max_tools": 4,
+      "chunk_size": 500,
+      "max_tokens": 240,
+      "temperature": 0,
+      "lexical_weight": 0.0
+    },
+    "status": "completed",
+    "ttft_ms": 9285.37,
+    "duration_ms": 9758.26,
+    "trace": {
+      "plan": {
+        "actions": [],
+        "subject": "",
+        "priority": "P2",
+        "ticket_id": "",
+        "service_id": "",
+        "description": ""
+      },
+      "tools": {},
+      "memory": [],
+      "history_size": 1
+    }
+  },
+  "after_second_seed": {
+    "chunks": 19,
+    "unique_chunks": 19
+  }
+}

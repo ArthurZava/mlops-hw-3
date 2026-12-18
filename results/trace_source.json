@@ -1,0 +1,109 @@
+{
+  "case_id": "eval-01",
+  "requests": [
+    {
+      "request_id": "690029bd-ec39-4c68-873f-35c2dc11baa0",
+      "user_id": "alice",
+      "session": "s1",
+      "started_at": "2026-12-18T15:55:41.642069+00:00",
+      "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+      "hidden": false,
+      "answer": "Размер загружаемого файла [upload_limits:v2]\n«Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.»\n\nРазмер 1025 МиБ превышает лимит для Team (1024 МиБ).",
+      "config": {
+        "name": "baseline",
+        "cases": [
+          "eval-01",
+          "eval-02",
+          "eval-03",
+          "eval-07",
+          "eval-08",
+          "eval-11",
+          "eval-13",
+          "eval-16",
+          "eval-17",
+          "eval-19",
+          "eval-21",
+          "eval-23"
+        ],
+        "model": "gemma4:12b",
+        "top_k": 3,
+        "history": 4,
+        "timeout": 150,
+        "version": "72fe74ff7123",
+        "embedding": "qwen3-embedding:0.6b",
+        "max_tools": 4,
+        "chunk_size": 500,
+        "max_tokens": 240,
+        "temperature": 0,
+        "lexical_weight": 0.0
+      },
+      "status": "completed",
+      "ttft_ms": 8568.82,
+      "duration_ms": 8569.14,
+      "trace": {
+        "plan": {
+          "actions": [
+            "search_knowledge",
+            "get_account"
+          ],
+          "subject": "",
+          "priority": "P2",
+          "ticket_id": "",
+          "service_id": "",
+          "description": ""
+        },
+        "tools": {
+          "get_account": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "tenant_id": "aurora",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          "search_knowledge": {
+            "sources": [
+              {
+                "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "score": 0.6353546436987246,
+                "title": "Размер загружаемого файла",
+                "version": 2,
+                "chunk_id": 1,
+                "document_id": "upload_limits"
+              },
+              {
+                "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                "score": 0.5868929585495561,
+                "title": "Ограничения API",
+                "version": 2,
+                "chunk_id": 1,
+                "document_id": "api_limits"
+              },
+              {
+                "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "score": 0.5104242234158295,
+                "title": "Квота организации",
+                "version": 1,
+                "chunk_id": 1,
+                "document_id": "storage_quota"
+              }
+            ],
+            "filtered": [],
+            "selected": [
+              "upload_limits"
+            ]
+          }
+        },
+        "memory": [],
+        "comparison": "Размер 1025 МиБ превышает лимит для Team (1024 МиБ).",
+        "history_size": 0
+      }
+    }
+  ],
+  "state": {
+    "ticket_count": 0,
+    "tickets": [],
+    "memory_facts": [],
+    "stale_vectors": []
+  }
+}

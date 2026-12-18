@@ -1,0 +1,39 @@
+name: nimbusdesk
+x-service: &service
+  build: .
+  image: nimbusdesk:local
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://nimbus:${DB_PASSWORD}@db/nimbus
+    CONFIG:
+    DOMAIN_URL: http://domain:8000
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - storage:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nimbus"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+  domain:
+    <<: *service
+    command: uvicorn app.domain:app --host 0.0.0.0
+  agent:
+    <<: *service
+    command: uvicorn app.main:app --host 0.0.0.0
+    ports:
+      - "127.0.0.1:8053:8000"
+    volumes:
+      - ./results:/srv/results
+
+volumes:
+  storage:
